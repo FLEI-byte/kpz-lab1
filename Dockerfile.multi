@@ -1,0 +1,10 @@
+FROM python:3.12-alpine AS builder
+WORKDIR /app
+COPY app/requirements.txt .
+RUN python -m venv /venv && /venv/bin/pip install --no-cache-dir -r requirements.txt
+FROM python:3.12-alpine
+WORKDIR /app
+COPY --from=builder /venv /venv
+COPY app/app.py .
+EXPOSE 5350
+CMD ["/venv/bin/python", "app.py"]
